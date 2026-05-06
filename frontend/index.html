@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Helmet Dashboard</title>
+  <!-- Tailwind v4 CDN for fail-safe styling during presentation -->
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+        --color-background: #0A0B0E;
+        --color-foreground: #F8FAFC;
+        --color-primary: #10B981;
+        --color-secondary: #0EA5E9;
+        --color-accent: #8B5CF6;
+        --color-dark-red: #EF4444;
+        --color-rank-sss: #FBBF24;
+        --color-rank-ss: #EF4444;
+        --color-rank-s: #8B5CF6;
+      }
+      
+      body {
+        @apply bg-background text-foreground antialiased selection:bg-primary/30;
+        background-image: 
+          radial-gradient(circle at 50% -20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 0% 100%, rgba(14, 165, 233, 0.05) 0%, transparent 40%);
+      }
+
+      .glass-panel {
+        @apply bg-black/70 backdrop-blur-md border border-white/10 rounded-2xl shadow-2xl;
+      }
+
+      .hud-border {
+        @apply relative border border-primary/20;
+      }
+      
+      .hud-border::before {
+        content: '';
+        @apply absolute -top-px left-1/4 w-1/2 h-px bg-gradient-to-r from-transparent via-primary to-transparent;
+      }
+
+      .scanline {
+        @apply fixed inset-0 pointer-events-none z-[9999] opacity-[0.03];
+        background: linear-gradient(to bottom, transparent 50%, rgba(16, 185, 129, 0.5) 50%);
+        background-size: 100% 4px;
+        animation: scanline 10s linear infinite;
+      }
+
+      @keyframes scanline {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(100vh); }
+      }
+
+      .text-glow {
+        text-shadow: 0 0 10px currentColor;
+      }
+    </style>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@400;700;900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="scanline"></div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

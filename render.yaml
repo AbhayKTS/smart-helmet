@@ -1,0 +1,37 @@
+services:
+  # Backend Service
+  - type: web
+    name: helmet-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGO_URI
+        sync: false # Set this in Render Dashboard
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
+
+  # Frontend Static Site
+  - type: static
+    name: helmet-frontend
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    # Rewrite rules to direct /api and /esp32-data to the backend
+    # NOTE: You will need to replace 'helmet-backend.onrender.com' with your actual backend URL after the first deployment.
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://helmet-backend.onrender.com/api/*
+      - type: rewrite
+        source: /esp32-data
+        destination: https://helmet-backend.onrender.com/api/esp32-data
+      - type: rewrite
+        source: /*
+        destination: /index.html
